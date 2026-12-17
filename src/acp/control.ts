@@ -463,7 +463,7 @@ export function removePolicyUrl<ResourceExt extends WithAccessibleAcr>(
   return controls
     .filter((control) => getUrlAll(control, acp.apply).length > 0)
     .map((control) => internal_removePolicyUrl(control, policyUrl))
-    .reduce(internal_setControl, resourceWithAcr);
+    .reduce((acc, c) => internal_setControl(acc, c), resourceWithAcr);
 }
 
 /**
@@ -487,7 +487,7 @@ export function removeMemberPolicyUrl<ResourceExt extends WithAccessibleAcr>(
     internal_removeMemberPolicyUrl(control, policyUrl),
   );
   const updatedResource = updatedControls.reduce(
-    internal_setControl,
+    (acc, c) => internal_setControl(acc, c),
     resourceWithAcr,
   );
   return updatedResource;
@@ -512,7 +512,7 @@ export function removePolicyUrlAll<ResourceExt extends WithAccessibleAcr>(
     internal_removePolicyUrlAll(control),
   );
   const updatedResource = updatedControls.reduce(
-    internal_setControl,
+    (acc, c) => internal_setControl(acc, c),
     resourceWithAcr,
   );
   return updatedResource;
@@ -537,7 +537,7 @@ export function removeMemberPolicyUrlAll<ResourceExt extends WithAccessibleAcr>(
     internal_removeMemberPolicyUrlAll(control),
   );
   const updatedResource = updatedControls.reduce(
-    internal_setControl,
+    (acc, c) => internal_setControl(acc, c),
     resourceWithAcr,
   );
   return updatedResource;
