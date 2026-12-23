@@ -320,7 +320,7 @@ export function createAclFromFallbackAcl(
   });
 
   // Iterate over every ACL Rule we want to import, inserting them into `emptyResourceAcl` one by one:
-  const initialisedResourceAcl = newAclRules.reduce(setThing, emptyResourceAcl);
+  const initialisedResourceAcl = newAclRules.reduce((acl, rule) => setThing(acl, rule), emptyResourceAcl);
 
   return initialisedResourceAcl;
 }
